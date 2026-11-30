@@ -37,7 +37,7 @@ public class ProductionEstimationService {
      * tranche 1 = jours 1-10, tranche 2 = jours 11-20, tranche 3 = jours 21-fin du mois.
      * Source: fichier "Tableau Rendement Théorique Par Période.xlsx".
      */
-    private static final Map<String, double[][]> THEORETICAL_DAILY_YIELD = Map.of(
+  private static final Map<String, double[][]> THEORETICAL_DAILY_YIELD = Map.of(
         "Zone A", new double[][]{
                 {3.230, 3.299, 3.443}, // Janvier
                 {3.703, 3.912, 4.080}, // Février
@@ -53,11 +53,11 @@ public class ProductionEstimationService {
                 {3.226, 3.165, 3.170}  // Décembre
         },
         "Zone B", new double[][]{
-                {3.794, 3.398, 3.546}, // Janvier
-                {3.814, 4.030, 4.202}, // Février
-                {4.360, 4.545, 4.745}, // Mars
-                {4.958, 5.109, 5.217}, // Avril
-                {5.285, 5.373, 5.474}, // Mai
+                {3.295, 3.365, 3.511}, // Janvier
+                {3.777, 3.990, 4.162}, // Février
+                {4.318, 4.501, 4.699}, // Mars
+                {4.910, 5.059, 5.166}, // Avril
+                {5.234, 5.321, 5.421}, // Mai
                 {5.577, 5.671, 5.775}, // Juin
                 {5.909, 5.956, 5.919}, // Juillet
                 {5.823, 5.695, 5.472}, // Août
@@ -67,15 +67,15 @@ public class ProductionEstimationService {
                 {3.684, 3.641, 3.265}  // Décembre
         },
         "Zone C", new double[][]{
-                {4.049, 3.500, 3.652}, // Janvier
-                {3.928, 4.150, 4.328}, // Février
-                {4.491, 4.682, 4.887}, // Mars
-                {5.107, 5.262, 5.373}, // Avril
-                {5.443, 5.534, 5.639}, // Mai
-                {5.744, 5.841, 5.948}, // Juin
-                {6.086, 6.134, 6.096}, // Juillet
-                {5.998, 5.866, 5.636}, // Août
-                {5.250, 4.979, 4.784}, // Septembre
+                {3.361, 3.433, 3.582}, // Janvier
+                {3.853, 4.070, 4.245}, // Février
+                {4.404, 4.591, 4.793}, // Mars
+                {5.008, 5.161, 5.270}, // Avril
+                {5.338, 5.427, 5.530}, // Mai
+                {5.689, 5.785, 5.890}, // Juin
+                {6.027, 6.075, 6.037}, // Juillet
+                {5.940, 5.809, 5.581}, // Août
+                {5.199, 4.931, 4.737}, // Septembre
                 {4.660, 4.476, 4.237}, // Octobre
                 {3.949, 3.747, 4.044}, // Novembre
                 {3.913, 3.867, 3.897}  // Décembre
