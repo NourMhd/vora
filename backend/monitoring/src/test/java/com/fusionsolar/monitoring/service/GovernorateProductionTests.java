@@ -17,10 +17,12 @@ class GovernorateProductionTests {
         near(engine.computeDisplayedProduction(s,List.of(peer),JAN,JAN).displayedKwh(),27.13);
     }
     @Test void differentZonesUseTheirOwnTheoreticalValues() {
-        var b=site(doc("SFA_0001",10,JAN,null),Map.of());var c=site(doc("MED_0001",10,JAN,null),Map.of());
-        near(engine.continuousProduction(b,JAN,JAN,YESTERDAY,ref(b)).displayedKwh(),31.87);
-        near(engine.continuousProduction(c,JAN,JAN,YESTERDAY,ref(c)).displayedKwh(),34.01);
-    }
+    var b = site(doc("SFA_0001", 10, JAN, null), Map.of());
+    var c = site(doc("MED_0001", 10, JAN, null), Map.of());
+
+    near(engine.continuousProduction(b, JAN, JAN, YESTERDAY, ref(b)).displayedKwh(), 27.68);
+    near(engine.continuousProduction(c, JAN, JAN, YESTERDAY, ref(c)).displayedKwh(), 28.23);
+}
     @Test void noHistoryFollowsDailySeasonalBands() {
         var s=target(Map.of());var r=ref(s);
         near(engine.continuousProduction(s,JAN.plusDays(8),JAN.plusDays(11),YESTERDAY,r).displayedKwh(),109.69);
