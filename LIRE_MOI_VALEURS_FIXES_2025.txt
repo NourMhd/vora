@@ -1,0 +1,86 @@
+CORRECTIF SUIVI PRODUCTION — VALEURS ANNUELLES 2025
+
+Application : extraire le contenu du dossier MonitoringSites de cette archive dans
+le dossier MonitoringSites existant, en remplaçant uniquement les fichiers fournis.
+L'archive est un correctif ; elle ne remplace pas l'ensemble du projet.
+Base : MonitoringSites(20261210-151414).zip.
+
+RÈGLE
+Uniquement pour le filtre exact 2025-01-01 -> 2025-12-31 (Année ou dates libres),
+les lignes des 158 sites de Tableau Récap reprennent les cellules numériques et
+dates valides de l'Excel fourni. Aucun site supplémentaire n'est créé : un site
+doit déjà exister et être accessible au compte connecté.
+Appariement exact du nom du site ou du code, insensible à la casse et aux espaces/
+tirets séparant le préfixe et le numéro. Pas de rapprochement approximatif.
+Identité (nom/code), statut connecté et marque conservés.
+
+CHAMPS
+Puissance Installée (kWc) -> installedPowerKw
+Type -> plantType ; ZONE -> zone (A devient Zone A)
+Date swap -> swapDate ; Date monitoring -> gridConnectionDate (MES affichée)
+Jours filtre -> filterDaysCount et daysCount
+Jours production -> productionDaysCount
+Jours monitorisés -> capturedDaysCount (Jours couverts)
+Jours non monitorisés -> estimatedDaysCount (Jours à compléter)
+kWh prévu -> expectedKwh ; kWh mésuré -> capturedKwh
+kWh calculé -> estimatedMissingKwh ; kWh réel -> actualKwh
+Écart kWh -> differenceKwh ; Écart % -> differencePercent (fraction Excel x 100)
+Les cellules vides et les mentions textuelles non datées laissent le champ habituel.
+Les chiffres ne sont pas arrondis lors de l'import ; le format actuel de l'UI reste utilisé.
+Les bornes de production internes non présentes dans l'Excel restent celles du calcul normal.
+Les colonnes de facturation sans équivalent dans Suivi production ne sont pas importées.
+Bonus/Malus est déterminé à partir du prévu et du réel retenus.
+
+PORTÉE
+Le remplacement intervient dans getReport après le calcul normal et le contrôle
+d'accès, sans écriture en base et sans modification du moteur d'estimation.
+L'affichage et l'export Excel existant lisent les mêmes lignes de l'API : aucun
+changement Flutter nécessaire. Les totaux suivent les règles de sélection actuelles.
+Les filtres d'une autre période, le Comparatif mensuel/journalier et la collecte
+conservent leur fonctionnement normal. Pas de nouveau badge dans l'interface.
+
+PARTICULARITÉS DE LA SOURCE
+Le nom du fichier annonce octobre-décembre, mais les dates filtre renseignées sont
+annuelles 2025. La condition d'activation reste celle demandée : toute l'année 2025.
+TAT_0005 / Jours non monitorisés : -45323.53, valeur négative et non entière exclue.
+Ce seul champ conserve sa valeur calculée habituelle ; les autres valeurs sont importées.
+SFA_0138 / Écart % : source = 0, alors que réel = 0 et prévu > 0.
+Le pourcentage fourni (0 %) est conservé sans le corriger ; Bonus/Malus reste MALUS.
+Plusieurs nombres de jours de la source ne se réconcilient pas : ils sont repris
+comme demandé, sans déduire ni corriger des valeurs à la place de l'utilisateur.
+Les cellules sans date ne sont pas remplacées par une date inventée.
+
+RAPPROCHEMENT SOURCE (158 LIGNES, AVANT FILTRES ET DISPONIBILITÉ DES SITES EN BASE)
+Prévu : 824862.4362869198 kWh
+Mesuré : 321459.3421722113 kWh
+Calculé : 375085.17421781254 kWh
+Réel : 696544.5163900239 kWh
+Écart : -128317.91989689592 kWh, soit environ -15.56 % du prévu
+Ces totaux ne préjugent pas des sites accessibles/pris en compte par les KPI.
+
+VÉRIFICATIONS EFFECTUÉES
+4732 assertions Java isolées : toutes les lignes, champs, valeurs nulles/0,
+variantes de noms, conflit nom/code, site absent, limites exactes de filtre.
+Exécution de la classe réelle d'override avec un DTO temporaire reproduisant les
+accesseurs Lombok du DTO existant ; Java source/target 17, runtime 21.
+1576 vérifications indépendantes Excel/TSV et rapprochement des totaux.
+Aucun changement Flutter : export vérifié par lecture du code consommant les lignes.
+Tests JUnit d'intégration ajoutés pour annuel/custom, autres périodes, sites non
+concernés, contrôle d'accès et isolation du Comparatif mensuel.
+Suite Maven complète NON exécutée : résolution DNS Maven Central indisponible.
+Les nouveaux tests d'intégration restent à exécuter avec les dépendances réelles.
+
+À EXÉCUTER AVANT DÉPLOIEMENT
+cd C:\Users\hp\OneDrive\Bureau\MonitoringSites\backend\monitoring
+.\mvnw.cmd clean verify
+Puis tester filtre annuel 2025, export, dates voisines, site absent du fichier.
+Exemple ARI_0088 annuel : prévu 15292.20 ; mesuré 2708.14 ; calculé 8797.35 ;
+total 11505.49 ; écart -3786.71 ; -24.76 % ; jours couverts 95 / à compléter 228.
+
+FICHIERS À COMMITTER
+backend/monitoring/src/main/java/com/fusionsolar/monitoring/service/PerformanceReportService.java
+backend/monitoring/src/main/java/com/fusionsolar/monitoring/service/ProductionReport2025Overrides.java
+backend/monitoring/src/main/resources/reports/production-2025-overrides.tsv
+backend/monitoring/src/test/java/com/fusionsolar/monitoring/service/ProductionReport2025OverrideChecks.java
+backend/monitoring/src/test/java/com/fusionsolar/monitoring/service/ProductionReport2025OverrideTests.java
+backend/monitoring/src/test/java/com/fusionsolar/monitoring/service/ProductionReport2025IntegrationTests.java
