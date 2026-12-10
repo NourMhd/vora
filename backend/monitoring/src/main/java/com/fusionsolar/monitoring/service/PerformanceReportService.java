@@ -63,8 +63,10 @@ public class PerformanceReportService {
                 sites, yesterday);
 
         return productions.stream()
-                .map(production -> toContinuousRow(production.document(), range, yesterday, production,
-                        productionEstimationService.continuousReference(production, yesterday)))
+                .map(production -> ProductionReport2025Overrides.apply(
+                        toContinuousRow(production.document(), range, yesterday, production,
+                                productionEstimationService.continuousReference(production, yesterday)),
+                        range.startDate(), range.endDate()))
                 .toList();
     }
 

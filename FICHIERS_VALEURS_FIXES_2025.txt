@@ -1,0 +1,8 @@
+backend/monitoring/src/main/java/com/fusionsolar/monitoring/service/PerformanceReportService.java
+backend/monitoring/src/main/java/com/fusionsolar/monitoring/service/ProductionReport2025Overrides.java
+backend/monitoring/src/main/resources/reports/production-2025-overrides.tsv
+backend/monitoring/src/test/java/com/fusionsolar/monitoring/service/ProductionReport2025OverrideChecks.java
+backend/monitoring/src/test/java/com/fusionsolar/monitoring/service/ProductionReport2025OverrideTests.java
+backend/monitoring/src/test/java/com/fusionsolar/monitoring/service/ProductionReport2025IntegrationTests.java
+LIRE_MOI_VALEURS_FIXES_2025.txt
+FICHIERS_VALEURS_FIXES_2025.txt
