@@ -1,0 +1,36 @@
+EXCLUSION SFA_0138 — SUIVI PRODUCTION
+Base : MonitoringSites(20261214-135228).zip
+
+Copier le contenu du dossier MonitoringSites de cette archive dans le dossier
+MonitoringSites existant. Remplacer uniquement les fichiers fournis.
+
+SFA_0138 est retiré de l'inventaire utilisé uniquement par getReport, avant le
+chargement des historiques, le calcul et les valeurs fixes annuelles 2025.
+La ligne disparaît du tableau, des résultats de recherche, des filtres de résultat,
+des KPI, du prévu total, du réel total, de l'écart et des compteurs bonus/malus.
+L'export du module utilise les mêmes lignes et ne contient donc plus le site.
+L'exclusion s'applique à toutes les périodes et aux dates libres.
+Le nom, le code ou le providerSiteId exact SFA_0138 est reconnu (casse/espaces
+externes ignorés) par la politique existante. SFA_01380 et SFA_0139 restent visibles.
+Le site n'est ni supprimé ni désactivé en base ; collecte, Sites, Comparatif et
+autres modules ne sont pas changés. Le zéro forcé déjà présent reste appliqué
+là où il l'était. Aucun changement Flutter ni fichier privé nécessaire.
+Les huit sites Sfax et les autres valeurs fixes 2025 sont conservés.
+
+VÉRIFICATIONS EXÉCUTÉES
+Compilation source/target Java 17 avec dépendances et classes réelles extraites
+du JAR de votre ZIP ; exécution Java 21.
+102 assertions : identités nom/code/provider, annuel2025, annuel2026, mensuel,
+décade, périodes libres, comparaison intégrale des lignes et totaux avec/sans
+site exclu, compteur Malus, non-réintroduction par Excel et Comparatif préservé.
+235 assertions de non-régression pour les huit sites Sfax.
+4732 assertions de non-régression pour les valeurs fixes 2025.
+Total : 5069 assertions réussies. Suite Maven complète non lancée ici.
+Le test JUnit ProductionReportExclusionTests exécutera ces nouveaux contrôles
+lors du prochain clean verify.
+
+AVANT DÉPLOIEMENT
+cd C:\Users\hp\OneDrive\Bureau\MonitoringSites\backend\monitoring
+.\mvnw.cmd clean verify
+Puis tester Suivi production, État=Tous : SFA_0138 absent pour 2025 et 2026.
+Vérifier l'export et la présence des huit sites Sfax ; ensuite CI/CD habituel.

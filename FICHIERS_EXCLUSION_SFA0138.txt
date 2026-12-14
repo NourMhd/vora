@@ -1,0 +1,5 @@
+backend/monitoring/src/main/java/com/fusionsolar/monitoring/service/PerformanceReportService.java
+backend/monitoring/src/test/java/com/fusionsolar/monitoring/service/ProductionReportExclusionChecks.java
+backend/monitoring/src/test/java/com/fusionsolar/monitoring/service/ProductionReportExclusionTests.java
+LIRE_MOI_EXCLUSION_SFA0138.txt
+FICHIERS_EXCLUSION_SFA0138.txt
