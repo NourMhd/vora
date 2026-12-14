@@ -1,0 +1,7 @@
+backend/monitoring/src/main/java/com/fusionsolar/monitoring/service/PerformanceReportService.java
+backend/monitoring/src/main/java/com/fusionsolar/monitoring/service/SupplementalProductionSites.java
+backend/monitoring/src/test/java/com/fusionsolar/monitoring/service/SupplementalProductionSitesChecks.java
+backend/monitoring/src/test/java/com/fusionsolar/monitoring/service/SupplementalProductionSitesTests.java
+backend/monitoring/src/test/java/com/fusionsolar/monitoring/service/ProductionReport2025IntegrationTests.java
+LIRE_MOI_SITES_SFAX.txt
+FICHIERS_SITES_SFAX.txt

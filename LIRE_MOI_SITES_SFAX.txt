@@ -1,0 +1,63 @@
+AJOUT DE HUIT SITES SFAX AU SUIVI PRODUCTION
+Base : MonitoringSites(20261214-103951).zip
+
+INSTALLATION
+Copier le contenu du dossier MonitoringSites de cette archive dans le dossier
+MonitoringSites actuel, en remplaçant les fichiers fournis. Correctif uniquement.
+Aucun fichier Flutter, privé ou de configuration de connexion n'est modifié.
+
+LISTE FOURNIE
+Site       Puissance kWc   Swap         Zone   Type   Marque
+SFA_0073   6.84            30/12/2025   C      GF     Huawei
+SFA_0071   7.98            30/12/2025   C      GF     Huawei
+SFA_0111   10.08           04/11/2025   C      GF     Huawei
+SFA_0208   9.20            04/11/2025   C      GF     Huawei
+SFA_0140   7.84            20/08/2025   C      GF     Huawei
+SFA_0122   5.75            04/11/2025   C      GF     Huawei
+SFA_0221   4.52            30/12/2025   C      GF     Huawei
+SFA_0008   4.68            30/12/2025   C      GF     Huawei
+La zone C et le type GF sont repris de l'image, y compris pour 4.52/4.68 kWc.
+Le classement des autres sites SFA existants n'est pas modifié.
+Aucune MES n'ayant été fournie, elle reste vide : le swap sert d'origine.
+
+COMPORTEMENT
+Les sites sont ajoutés uniquement aux résultats du module Suivi production.
+Les lignes de l'API sont aussi utilisées par les KPI et l'export existants.
+Le frontend ne contient aucun badge, colonne ou texte signalant l'ajout au code.
+Statut standard DISCONNECTED (affiché Offline), sans prétendre à une connexion
+Huawei observée. La présence du swap permet l'inclusion selon les règles KPI existantes.
+Aucun enregistrement en base : les synchronisations n'ont rien à supprimer.
+Pas d'appels Huawei ni de lecture d'historique pour ces huit lignes supplémentaires.
+Les contrôles d'accès du compte projet sont conservés ; les comptes Ooredoo/indépendant
+ne reçoivent pas ces sites projet.
+Si un site actif et accessible existe déjà avec ce nom/code (casse, espaces et tirets
+normalisés), il reste prioritaire avec ses données normales, sans doublon.
+Un ancien document inactif n'empêche pas l'affichage du site supplémentaire.
+Le Comparatif, la liste Sites, les alarmes et la collecte ne sont pas enrichis.
+
+CALCUL NORMAL
+Théorique de Zone C x puissance sur les jours compris entre
+max(début filtre, swap) et min(fin filtre, hier).
+Sans historique : mesuré = 0 ; calculé = 84% du théorique ; total = calculé.
+Avant le swap : 0 jour / 0 kWh. L'arrondi mensuel reste celui du moteur existant.
+Pour le filtre exact 01/01/2025 -> 31/12/2025, les valeurs fixes du précédent Excel
+restent prioritaires pour tous ses champs renseignés, y compris puissance, dates,
+zone, type et jours. Elles peuvent donc différer des caractéristiques de l'image.
+Les champs non fournis par cet Excel conservent leur calcul habituel.
+
+VÉRIFICATIONS
+Compilation des classes de production modifiées avec les dépendances Spring et
+les classes DTO/référentiels réelles extraites du JAR fourni dans le ZIP.
+Compilation source/target Java 17, exécution runtime Java 21.
+235 assertions exécutées via SupplementalProductionSitesChecks : huit sites,
+puissances/dates/zone/type, estimation, bornes, absence de doublon, document inactif,
+accès, absence d'écriture/appel provider et priorité des valeurs fixes 2025.
+4732 assertions de non-régression exécutées via ProductionReport2025OverrideChecks.
+Les tests JUnit sont fournis ; la suite Maven complète n'a pas été exécutée ici.
+L'ancien test d'intégration annuel attend désormais deux sites de fixture + huit sites.
+
+AVANT MISE À JOUR SERVEUR
+cd C:\Users\hp\OneDrive\Bureau\MonitoringSites\backend\monitoring
+.\mvnw.cmd clean verify
+Tester Suivi production sur janvier 2026 : huit lignes présentes, Zone C et GF,
+mesuré 0, calculé 84% du prévu (arrondis). Tester filtre annuel2025 et export.
