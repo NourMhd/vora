@@ -57,7 +57,11 @@ public class PerformanceReportService {
         LocalDate today = LocalDate.now(TUNIS_ZONE);
         ReportRange range = resolveReportRange(period, year, month, decade, startDate, endDate, today);
 
-        List<SiteDocument> sites = siteRepository.findAllByOrderBySiteNameAsc();
+        // Exclude SFA_0138 before history loading, row overrides and KPI/export aggregation.
+        // Keep the shared inventory loader unchanged for the other modules.
+        List<SiteDocument> sites = siteRepository.findAllByOrderBySiteNameAsc().stream()
+                .filter(site -> !SiteProductionPolicy.forcesZero(site))
+                .toList();
         LocalDate yesterday = today.minusDays(1);
         List<DailySiteProduction> productions = new ArrayList<>(loadVisibleProductions(sites, yesterday));
         productions.addAll(SupplementalProductionSites.missing(productions, currentSiteAccessService));
