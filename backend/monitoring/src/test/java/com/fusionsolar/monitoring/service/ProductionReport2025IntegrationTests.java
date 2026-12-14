@@ -35,7 +35,7 @@ class ProductionReport2025IntegrationTests {
         var annual = service.getReport("YEAR", 2025, null, null);
         var custom = service.getReport("CUSTOM", null, null, null, "2025-01-01", "2025-12-31");
         assertEquals(annual, custom);
-        assertEquals(2, annual.size());
+        assertEquals(10, annual.size()); // two repository sites + eight report-only sites
         var row = annual.get(0);
         assertEquals("ARI_0088", row.getSiteName());
         assertEquals(11505.49, row.getActualKwh(), 0.000001);

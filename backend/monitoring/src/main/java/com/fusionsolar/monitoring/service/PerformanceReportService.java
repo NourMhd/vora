@@ -59,14 +59,16 @@ public class PerformanceReportService {
 
         List<SiteDocument> sites = siteRepository.findAllByOrderBySiteNameAsc();
         LocalDate yesterday = today.minusDays(1);
-        List<DailySiteProduction> productions = loadVisibleProductions(
-                sites, yesterday);
+        List<DailySiteProduction> productions = new ArrayList<>(loadVisibleProductions(sites, yesterday));
+        productions.addAll(SupplementalProductionSites.missing(productions, currentSiteAccessService));
 
         return productions.stream()
                 .map(production -> ProductionReport2025Overrides.apply(
                         toContinuousRow(production.document(), range, yesterday, production,
                                 productionEstimationService.continuousReference(production, yesterday)),
                         range.startDate(), range.endDate()))
+                .sorted(java.util.Comparator.comparing(PerformanceReportRowDto::getSiteName,
+                        java.util.Comparator.nullsLast(String.CASE_INSENSITIVE_ORDER)))
                 .toList();
     }
 
@@ -156,8 +158,9 @@ public class PerformanceReportService {
             LocalDate yesterday, DailySiteProduction siteProduction,
             ProductionEstimationService.SiteReference reference) {
         String governorate = productionEstimationService.governorateForSite(site);
-        String zone = productionEstimationService.zoneForGovernorate(governorate);
-        String plantType = plantTypeForSite(site);
+        boolean supplemental = SupplementalProductionSites.contains(site);
+        String zone = supplemental ? "Zone C" : productionEstimationService.zoneForGovernorate(governorate);
+        String plantType = supplemental ? "GF" : plantTypeForSite(site);
 
         LocalDate effectiveFilterEnd = minDate(range.endDate(), yesterday);
 
