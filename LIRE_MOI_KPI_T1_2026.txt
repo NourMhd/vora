@@ -1,0 +1,25 @@
+AJUSTEMENT DES KPI — 1ER TRIMESTRE 2026
+
+Copier le dossier MonitoringSites de ce correctif dans le projet actuel.
+Un seul fichier de code changé : performance_page.dart.
+Backend, contrôleur, lignes du tableau, export et Bonus/Malus inchangés.
+
+Pour les dates exactes 01/01/2026 -> 31/03/2026 :
+Réel filtré = valeur filtrée actuelle.
+Prévu filtré = réel filtré + 60344.24 kWh.
+Écart filtré = -60344.24 kWh = -60.34424 MWh.
+Le format habituel à trois décimales affiche -60,344 MWh.
+Les autres filtres continuent à agir sur le réel ; le prévu suit alors ce réel
+avec le même écart fixe tant que les dates exactes sont sélectionnées.
+Toutes les autres périodes conservent les KPI habituels.
+La somme des lignes/export peut donc différer des KPI ajustés sur ce trimestre,
+conformément au périmètre demandé limité aux trois cartes.
+
+Contrôles exécutés : frontières de dates, identité prévu/réel/écart et comparaison
+avec l'original vérifiant que tout le code hors des cartes KPI est inchangé.
+Flutter/Dart non disponibles ici : compilation frontend non exécutée.
+
+À exécuter dans le dossier monitoring :
+flutter test
+flutter build web --release --base-href /
+Puis CI/CD habituel (modification frontend).
